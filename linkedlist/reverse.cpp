@@ -2,11 +2,11 @@
 #include <cstdio>
 #include "linked-list.h"
 
-Node* const reverse(Node* const head)
+ListNode* const reverse(ListNode* const head)
 {
-    Node* newHead = nullptr;
-    Node* next    = head;
-    Node* temp    = nullptr;
+    ListNode* newHead = nullptr;
+    ListNode* next    = head;
+    ListNode* temp    = nullptr;
 
     if (nullptr == head)
     {
@@ -22,15 +22,15 @@ Node* const reverse(Node* const head)
         }
     }
 
-    return const_cast<Node*>(newHead);
+    return const_cast<ListNode*>(newHead);
 }
 
 int main()
 {
-    Node* const head = readList();
+    ListNode* const head = readList();
     printList(head);
 
-    Node* const middle = reverse(head);
+    ListNode* const middle = reverse(head);
 
     printList(middle);
     freeList(head);

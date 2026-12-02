@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <cstdio>
+#include <fstream>
 #include <ostream>
 
 using std::ostream;
@@ -13,8 +14,8 @@ using std::ostream;
 class Node
 {
   public:
-    int   val;
-    Node* next;
+    int       val;
+    ListNode* next;
 
     /**
      * Construct a node with the given integer value.
@@ -35,14 +36,14 @@ class Node
 class LinkedList
 {
   public:
-    Node* head;
-    Node* tail;
+    ListNode* head;
+    ListNode* tail;
 
     LinkedList() : head(nullptr), tail(nullptr) {};
 
     void insert(int val)
     {
-        Node* node = new Node(val);
+        ListNode* node = new ListNode(val);
 
         if (nullptr == head)
         {
@@ -56,12 +57,28 @@ class LinkedList
         }
     }
 
+
+    ListNode* reverse(ListNode* head)
+    {
+        ListNode* curr = head;
+        ListNode* prev = nullptr;
+
+        while (curr) {
+            ListNode* next = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        return prev;
+    }
+
     ~LinkedList()
     {
-        Node* node = head;
+        ListNode* node = head;
         while (nullptr != node)
         {
-            Node* next = node->next;
+            ListNode* next = node->next;
             delete node;
             node = next;
         }
@@ -73,6 +90,33 @@ class LinkedList
      * Print the list contents using the provided output stream.
      */
     friend ostream& operator<<(ostream& os, const LinkedList& node);
+
+    int readFromFile(const std::string& filename)
+    {
+        std::ifstream file(filename);
+        if (!file.is_open())
+        {
+            return -1; // could not open file
+        }
+
+        int n = 0;
+        if (!(file >> n))
+        {
+            return -2; // invalid char: expect integer
+        }
+
+        for (int i = 0; i < n; i++)
+        {
+            int val = 0;
+            if (!(file >> val))
+            {
+                return -3;
+            }
+            insert(val);
+        }
+
+        return 0;
+    }
 };
 
 /**

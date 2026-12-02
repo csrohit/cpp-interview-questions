@@ -9,7 +9,7 @@ std::mutex mtx;
 
 void thread_guard(int threadId)
 {
-    lock_guard guard(mtx);
+    std::lock_guard guard(mtx);
 
     printf("Thread%d: Started\n", threadId);
     this_thread::sleep_for(std::chrono::milliseconds(1000));

@@ -15,7 +15,7 @@ ostream& operator<<(ostream& os, const Node& node)
  */
 ostream& operator<<(ostream& os, const LinkedList& list)
 {
-    Node* node = list.head;
+    ListNode* node = list.head;
 
     while (nullptr != node)
     {
